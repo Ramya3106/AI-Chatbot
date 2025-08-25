@@ -1,0 +1,38 @@
+.door-container {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  margin: 0 auto 32px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 800px;
+}
+.door-left, .door-right {
+  position: absolute;
+  top: 0;
+  width: 90px;
+  height: 220px;
+  background: #74006F;
+  border-radius: 8px 0 0 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  transition: transform 1.2s cubic-bezier(.77,0,.18,1);
+  z-index: 2;
+}
+.door-right {
+  left: 90px;
+  border-radius: 0 8px 8px 0;
+}
+.door-left {
+  left: 0;
+}
+.door-container.open .door-left {
+  transform: rotateY(-100deg);
+}
+.door-container.open .door-right {
+  transform: rotateY(100deg);
+}
+.door-container.closed .door-left,
+.door-container.closed .door-right {
+  transform: rotateY(0deg);
+}
